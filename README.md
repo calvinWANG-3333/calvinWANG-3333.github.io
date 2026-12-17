@@ -62,6 +62,10 @@ The gallery replaces the "coming soon" line as soon as `works` has one entry. Fi
 
 Put the PDF at `assets/cv/Ruihang_Wang_CV.pdf`, then set `cv: "assets/cv/Ruihang_Wang_CV.pdf"` in `content.js`. A CV link appears in Contact.
 
+## After an update: the version number
+
+Browsers keep the CSS and JS files for a while, so a visitor can get the new page with the old script, and a new section does not show. In `index.html` the three files are loaded as `style.css?v=20261217`, `content.js?v=...`, `main.js?v=...`. Each time you change one of them, set the three to today's date (`?v=YYYYMMDD`): browsers then fetch the new files at once.
+
 ## Preview locally
 
 ```bash
