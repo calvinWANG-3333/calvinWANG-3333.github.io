@@ -14,7 +14,7 @@
       prev: "Previous", next: "Next",
       house: "The House", practice: "Practice", offDuty: "Off duty",
       atelier: "Atelier", all: "All", photo: "Photographs", drawing: "Drawings",
-      toAtelier: "Photographs and drawings", open: "Open", of: "of",
+      toAtelier: "Photographs and drawings", open: "Open", of: "of", soon: "The first works go up soon.",
       parcours: "Experience", education: "Education", skills: "Tools",
       contact: "Contact", email: "Email", cv: "CV",
       foot: "Independent portfolio. Project data is synthetic or public; not affiliated with any brand named here.",
@@ -31,7 +31,7 @@
       prev: "Précédente", next: "Suivante",
       house: "La Maison", practice: "Savoir-faire", offDuty: "Hors du bureau",
       atelier: "Atelier", all: "Tout", photo: "Photographies", drawing: "Dessins",
-      toAtelier: "Photographies et dessins", open: "Ouvrir", of: "sur",
+      toAtelier: "Photographies et dessins", open: "Ouvrir", of: "sur", soon: "Les premières œuvres arrivent bientôt.",
       parcours: "Parcours", education: "Formation", skills: "Outils",
       contact: "Contact", email: "E-mail", cv: "CV",
       foot: "Portfolio indépendant. Les données des projets sont synthétiques ou publiques ; aucun lien avec les marques citées.",
@@ -59,7 +59,7 @@
 
   /* ── Templates ──────────────────────────────────────────── */
   function header(u) {
-    const keys = hasAtelier() ? ["collection", "house", "atelier", "parcours", "contact"] : ["collection", "house", "parcours", "contact"];
+    const keys = ["collection", "house", "atelier", "parcours", "contact"];
     const links = keys.map((k) => `<a href="#${k}">${esc(u.nav[k])}</a>`);
     const last = links.pop();
     const langs = ["en", "fr"].map((l) =>
@@ -141,7 +141,7 @@
         <dl class="facts">${h.facts.map((f) => `<div><dt>${esc(t(f.k))}</dt><dd>${esc(t(f.v))}</dd></div>`).join("")}</dl>
         <h3 class="kicker sub-k">${esc(u.offDuty)}</h3>
         <p class="off" data-reveal="fade">${esc(t(h.offDuty))}</p>
-        ${hasAtelier() ? `<p class="to-atelier"><a class="u" href="#atelier">${esc(u.toAtelier)}</a></p>` : ""}
+        <p class="to-atelier"><a class="u" href="#atelier">${esc(u.toAtelier)}</a></p>
       </div>`;
   }
 
@@ -151,6 +151,10 @@
   // Justified rows: every work keeps its proportions, each row fills the width
   function atelier(u) {
     const a = S.atelier;
+    if (!hasAtelier()) return `
+      <div class="bar"><h2>${esc(u.atelier)}</h2><p>${esc(u.photo)}, ${esc(u.drawing.toLowerCase())}</p></div>
+      <p class="atelier-intro" data-reveal="fade">${esc(t(a.intro))}</p>
+      <p class="atelier-soon" data-reveal="rise">${esc(u.soon)}</p>`;
     const kinds = ["photo", "drawing"].filter((k) => a.works.some((w) => w.kind === k));
     const tabs = kinds.length > 1 ? ["all"].concat(kinds) : [];
     if (!tabs.includes(filter)) filter = "all";
@@ -165,7 +169,7 @@
     return `
       <div class="bar"><h2>${esc(u.atelier)}</h2>${tabRow ? `<div class="filters" role="group" aria-label="${esc(u.atelier)}">${tabRow}</div>` : `<p>${a.works.length}</p>`}</div>
       <p class="atelier-intro" data-reveal="fade">${esc(t(a.intro))}</p>
-      <div class="hang">${works}<span class="hang-end"></span></div>`;
+      <div class="hang">${works}${a.works.length > 6 ? `<span class="hang-end"></span>` : ""}</div>`;
   }
 
   /* ── Lightbox: one work at a time, on black ─────────────── */
@@ -247,8 +251,7 @@
     $("#rooms").innerHTML = rooms(u);
     $("#house").innerHTML = house(u);
     const at = $("#atelier");
-    at.hidden = !hasAtelier();
-    at.innerHTML = hasAtelier() ? atelier(u) : "";
+    at.innerHTML = atelier(u);
     $("#parcours").innerHTML = parcours(u);
     $("#contact").innerHTML = contact(u);
     $("#foot").innerHTML = `<p>© ${new Date().getFullYear()} ${esc(S.person.name)}</p><p>${esc(u.foot)}</p>`;

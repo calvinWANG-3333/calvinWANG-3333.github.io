@@ -130,14 +130,18 @@ window.SITE = {
   /* ── ATELIER: photographs and drawings ──────────────────────
      Prepare the files with tools/atelier.py (see README.md), then paste
      the lines it prints into `works`. While `works` is empty, the
-     Atelier section and its menu link stay hidden.
+     Atelier shows a grey "coming soon" line instead of the gallery.
      kind: "photo" or "drawing" */
   atelier: {
     intro: {
-      en: "Off the clock: a camera, a pencil, and whatever Paris puts in front of them.",
-      fr: "Hors du bureau : un appareil photo, un crayon, et ce que Paris met devant eux.",
+      en: "Off the clock: a camera, a pencil, and the places in between.",
+      fr: "Hors du bureau : un appareil photo, un crayon, et les lieux entre deux.",
     },
     works: [
+      { src: "assets/img/atelier/photo-01.jpg", w: 1351, h: 2400, kind: "photo", alt: { en: "Pont Alexandre III at dusk, the tower lit in the distance", fr: "Le pont Alexandre-III au crépuscule, la tour illuminée au loin" } },
+      { src: "assets/img/atelier/drawing-01.jpg", w: 1374, h: 1145, kind: "drawing", alt: { en: "Me haces falta. Le matin, Porto", fr: "Me haces falta. Le matin, Porto" } },
+      { src: "assets/img/atelier/photo-02.jpg", w: 1512, h: 2016, kind: "photo", alt: { en: "Sand dunes under a clear sky", fr: "Des dunes sous un ciel clair" } },
+      { src: "assets/img/atelier/photo-03.jpg", w: 1800, h: 2400, kind: "photo", alt: { en: "A heart of stones on a dune", fr: "Un cœur de galets sur une dune" } },
     ],
   },
 

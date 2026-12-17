@@ -15,7 +15,7 @@ Plain HTML, CSS and JavaScript. No framework and no build step. English and Fren
 | Rooms | One screen per project: the work on a grey wall, the description beside it |
 | Interlude | Full-screen image of the tower, out of focus; The House slides over it |
 | The House | About, practice, a few lines off duty, on black, with the portrait |
-| Atelier | Photographs and drawings hung edge to edge; click one to see it alone on black. Hidden while there are no works |
+| Atelier | Photographs and drawings hung edge to edge; click one to see it alone on black. Until works are added it shows a grey "coming soon" line |
 | Experience | Internships, education, skills |
 | Contact | Links on the dark wall beside a Paris window |
 
@@ -56,7 +56,7 @@ Projects appear in the order of the list.
 2. Run `python3 tools/atelier.py` (needs Pillow: `pip install pillow`). It writes web-sized copies to `assets/img/atelier/` (2400 px on the long side, location and camera data removed) and prints one line per work.
 3. Paste those lines inside `atelier.works` in `content.js`. Reorder them freely; edit the `fr` descriptions if you like.
 
-The Atelier link appears in the menu as soon as `works` has one entry. Filters (All, Photographs, Drawings) appear when both kinds are there.
+The gallery replaces the "coming soon" line as soon as `works` has one entry. Filters (All, Photographs, Drawings) appear when both kinds are there.
 
 ## Add the CV
 
