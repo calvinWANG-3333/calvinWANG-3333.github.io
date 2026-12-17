@@ -4,7 +4,7 @@
 
   const UI = {
     en: {
-      nav: { collection: "Collection", house: "The House", parcours: "Experience", contact: "Contact" },
+      nav: { collection: "Collection", house: "The House", atelier: "Atelier", parcours: "Experience", contact: "Contact" },
       menu: "Menu", close: "Close", skip: "Skip to content",
       discover: "Discover the collection",
       collection: "Collection",
@@ -13,13 +13,15 @@
       room: (i, n) => `${String(i).padStart(2, "0")} / ${String(n).padStart(2, "0")}`,
       prev: "Previous", next: "Next",
       house: "The House", practice: "Practice", offDuty: "Off duty",
+      atelier: "Atelier", all: "All", photo: "Photographs", drawing: "Drawings",
+      toAtelier: "Photographs and drawings", open: "Open", of: "of",
       parcours: "Experience", education: "Education", skills: "Tools",
       contact: "Contact", email: "Email", cv: "CV",
-      foot: "Independent portfolio. Project data is synthetic; not affiliated with any brand named here.",
+      foot: "Independent portfolio. Project data is synthetic or public; not affiliated with any brand named here.",
       lang: "Language",
     },
     fr: {
-      nav: { collection: "Collection", house: "La Maison", parcours: "Parcours", contact: "Contact" },
+      nav: { collection: "Collection", house: "La Maison", atelier: "Atelier", parcours: "Parcours", contact: "Contact" },
       menu: "Menu", close: "Fermer", skip: "Aller au contenu",
       discover: "Découvrir la collection",
       collection: "Collection",
@@ -28,9 +30,11 @@
       room: (i, n) => `${String(i).padStart(2, "0")} / ${String(n).padStart(2, "0")}`,
       prev: "Précédente", next: "Suivante",
       house: "La Maison", practice: "Savoir-faire", offDuty: "Hors du bureau",
+      atelier: "Atelier", all: "Tout", photo: "Photographies", drawing: "Dessins",
+      toAtelier: "Photographies et dessins", open: "Ouvrir", of: "sur",
       parcours: "Parcours", education: "Formation", skills: "Outils",
       contact: "Contact", email: "E-mail", cv: "CV",
-      foot: "Portfolio indépendant. Les données des projets sont synthétiques ; aucun lien avec les marques citées.",
+      foot: "Portfolio indépendant. Les données des projets sont synthétiques ou publiques ; aucun lien avec les marques citées.",
       lang: "Langue",
     },
   };
@@ -55,16 +59,18 @@
 
   /* ── Templates ──────────────────────────────────────────── */
   function header(u) {
-    const links = ["collection", "house", "parcours", "contact"].map((k) => `<a href="#${k}">${esc(u.nav[k])}</a>`);
+    const keys = hasAtelier() ? ["collection", "house", "atelier", "parcours", "contact"] : ["collection", "house", "parcours", "contact"];
+    const links = keys.map((k) => `<a href="#${k}">${esc(u.nav[k])}</a>`);
+    const last = links.pop();
     const langs = ["en", "fr"].map((l) =>
       `<button type="button" data-lang="${l}" aria-pressed="${lang === l}">${l.toUpperCase()}</button>`).join("");
     return `
-      <nav class="h-left" aria-label="Main">${links.slice(0, 3).join("")}</nav>
+      <nav class="h-left" aria-label="Main">${links.join("")}</nav>
       <button type="button" class="h-menu" aria-expanded="false" aria-controls="menu">${esc(u.menu)}</button>
-      <div class="h-right"><div class="langs" role="group" aria-label="${esc(u.lang)}">${langs}</div>${links[3]}</div>
+      <div class="h-right"><div class="langs" role="group" aria-label="${esc(u.lang)}">${langs}</div>${last}</div>
       <a class="lockup" href="#top" aria-label="${esc(S.person.name)}, Paris"><span class="lk-name">RUIHANG WANG</span><span class="lk-city">PARIS</span></a>
       <div class="menu" id="menu" hidden>
-        <nav aria-label="Main">${links.join("")}</nav>
+        <nav aria-label="Main">${links.join("")}${last}</nav>
         <div class="langs" role="group" aria-label="${esc(u.lang)}">${langs}</div>
       </div>`;
   }
@@ -112,7 +118,7 @@
             <h3>${esc(p.title)}</h3>
             <p class="year">${esc(p.year)}</p>
             <p class="summary">${esc(t(p.summary))}</p>
-            <dl class="numbers">${p.numbers.map((x) => `<div><dt>${esc(t(x.l))}</dt><dd>${esc(x.n)}</dd></div>`).join("")}</dl>
+            <dl class="numbers">${p.numbers.map((x) => `<div><dt>${esc(t(x.l))}</dt><dd>${esc(t(x.n))}</dd></div>`).join("")}</dl>
             <p class="tech">${esc(p.stack)}</p>
             <p class="links">${p.links.map((l) => `<a class="u" ${ext(l.url)}>${esc(t(l.label))}</a>`).join("")}</p>
           </div>
@@ -135,7 +141,65 @@
         <dl class="facts">${h.facts.map((f) => `<div><dt>${esc(t(f.k))}</dt><dd>${esc(t(f.v))}</dd></div>`).join("")}</dl>
         <h3 class="kicker sub-k">${esc(u.offDuty)}</h3>
         <p class="off" data-reveal="fade">${esc(t(h.offDuty))}</p>
+        ${hasAtelier() ? `<p class="to-atelier"><a class="u" href="#atelier">${esc(u.toAtelier)}</a></p>` : ""}
       </div>`;
+  }
+
+  const hasAtelier = () => !!(S.atelier && S.atelier.works && S.atelier.works.length);
+  let filter = "all";
+
+  // Justified rows: every work keeps its proportions, each row fills the width
+  function atelier(u) {
+    const a = S.atelier;
+    const kinds = ["photo", "drawing"].filter((k) => a.works.some((w) => w.kind === k));
+    const tabs = kinds.length > 1 ? ["all"].concat(kinds) : [];
+    if (!tabs.includes(filter)) filter = "all";
+    const tabRow = tabs.map((k) =>
+      `<button type="button" data-filter="${k}" aria-pressed="${filter === k}">${esc(u[k])}</button>`).join("");
+    const works = a.works.map((w, i) => {
+      const ar = w.w / w.h;
+      const hide = filter !== "all" && w.kind !== filter ? " hidden" : "";
+      return `<button type="button" class="work" data-i="${i}" data-kind="${esc(w.kind)}" style="--ar:${ar.toFixed(4)}" aria-label="${esc(u.open)}: ${esc(t(w.alt))}"${hide}>
+        <span class="mask" data-reveal="mask" style="--i:${i % 4}"><span class="mask-in"><img src="${esc(w.src)}" alt="${esc(t(w.alt))}" width="${w.w}" height="${w.h}" decoding="async"></span></span></button>`;
+    }).join("");
+    return `
+      <div class="bar"><h2>${esc(u.atelier)}</h2>${tabRow ? `<div class="filters" role="group" aria-label="${esc(u.atelier)}">${tabRow}</div>` : `<p>${a.works.length}</p>`}</div>
+      <p class="atelier-intro" data-reveal="fade">${esc(t(a.intro))}</p>
+      <div class="hang">${works}<span class="hang-end"></span></div>`;
+  }
+
+  /* ── Lightbox: one work at a time, on black ─────────────── */
+  let lbIndex = -1;
+  function visibleWorks() { return $$(".hang .work:not([hidden])").map((b) => +b.dataset.i); }
+  function openWork(i) {
+    const lb = $("#lightbox"), w = S.atelier.works[i], u = UI[lang];
+    const list = visibleWorks(), pos = list.indexOf(i);
+    lbIndex = i;
+    lb.innerHTML = `
+      <button type="button" class="lb-close">${esc(u.close)}</button>
+      <img src="${esc(w.src)}" alt="${esc(t(w.alt))}" width="${w.w}" height="${w.h}">
+      <p class="lb-foot"><button type="button" class="lb-prev">${esc(u.prev)}</button><span>${String(pos + 1).padStart(2, "0")} / ${String(list.length).padStart(2, "0")}</span><button type="button" class="lb-next">${esc(u.next)}</button></p>`;
+    if (lb.hidden) {
+      lb.hidden = false;
+      document.body.classList.add("lb-open");
+      if (lenis) lenis.stop();
+      requestAnimationFrame(() => lb.classList.add("on"));
+    }
+    $(".lb-close").focus({ preventScroll: true });
+  }
+  function stepWork(d) {
+    const list = visibleWorks(); if (!list.length) return;
+    const pos = list.indexOf(lbIndex);
+    openWork(list[(pos + d + list.length) % list.length]);
+  }
+  function closeWork() {
+    const lb = $("#lightbox"); if (!lb || lb.hidden) return;
+    lb.classList.remove("on"); lb.hidden = true; lb.innerHTML = "";
+    document.body.classList.remove("lb-open");
+    if (lenis) lenis.start();
+    const back = document.querySelector(`.hang .work[data-i="${lbIndex}"]`);
+    if (back) back.focus({ preventScroll: true });
+    lbIndex = -1;
   }
 
   function parcours(u) {
@@ -182,6 +246,9 @@
     $("#collection").innerHTML = collection(u);
     $("#rooms").innerHTML = rooms(u);
     $("#house").innerHTML = house(u);
+    const at = $("#atelier");
+    at.hidden = !hasAtelier();
+    at.innerHTML = hasAtelier() ? atelier(u) : "";
     $("#parcours").innerHTML = parcours(u);
     $("#contact").innerHTML = contact(u);
     $("#foot").innerHTML = `<p>© ${new Date().getFullYear()} ${esc(S.person.name)}</p><p>${esc(u.foot)}</p>`;
@@ -291,6 +358,7 @@
   document.addEventListener("click", (e) => {
     const l = e.target.closest("[data-lang]");
     if (l) {
+      closeWork();
       lang = l.dataset.lang;
       try { localStorage.setItem("lang", lang); } catch (err) { /* ignore */ }
       const wasOpen = $(".h-menu") && $(".h-menu").getAttribute("aria-expanded") === "true";
@@ -300,6 +368,21 @@
       if (again && again.offsetParent) again.focus();
       return;
     }
+    const f = e.target.closest("[data-filter]");
+    if (f) {
+      filter = f.dataset.filter;
+      $$("[data-filter]").forEach((b) => b.setAttribute("aria-pressed", String(b === f)));
+      $$(".hang .work").forEach((w) => { w.hidden = filter !== "all" && w.dataset.kind !== filter; });
+      $$(".hang .work:not([hidden]) [data-reveal]").forEach((el) => el.classList.add("in"));
+      if (lenis) lenis.resize();
+      return;
+    }
+    const work = e.target.closest(".hang .work");
+    if (work) { openWork(+work.dataset.i); return; }
+    if (e.target.closest(".lb-close")) { closeWork(); return; }
+    if (e.target.closest(".lb-prev")) { stepWork(-1); return; }
+    if (e.target.closest(".lb-next")) { stepWork(1); return; }
+    if (e.target.id === "lightbox") { closeWork(); return; }
     const m = e.target.closest(".h-menu");
     if (m) { toggleMenu(m.getAttribute("aria-expanded") !== "true"); return; }
     const a = e.target.closest('a[href^="#"]');
@@ -315,7 +398,16 @@
       history.replaceState(null, "", id === "#top" ? location.pathname + location.search : id);
     }
   });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") toggleMenu(false); });
+  document.addEventListener("keydown", (e) => {
+    const lbOpen = $("#lightbox") && !$("#lightbox").hidden;
+    if (e.key === "Escape") { if (lbOpen) closeWork(); else toggleMenu(false); }
+    if (lbOpen && e.key === "ArrowLeft") stepWork(-1);
+    if (lbOpen && e.key === "ArrowRight") stepWork(1);
+    if (lbOpen && e.key === "Tab") {   // keep focus inside the lightbox
+      const btns = $$("#lightbox button"); const i = btns.indexOf(document.activeElement);
+      e.preventDefault(); btns[(i + (e.shiftKey ? -1 : 1) + btns.length) % btns.length].focus();
+    }
+  });
 
   function toggleMenu(open) {
     const b = $(".h-menu"), menu = $("#menu");

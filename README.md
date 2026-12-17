@@ -15,6 +15,7 @@ Plain HTML, CSS and JavaScript. No framework and no build step. English and Fren
 | Rooms | One screen per project: the work on a grey wall, the description beside it |
 | Interlude | Full-screen image of the tower, out of focus; The House slides over it |
 | The House | About, practice, a few lines off duty, on black, with the portrait |
+| Atelier | Photographs and drawings hung edge to edge; click one to see it alone on black. Hidden while there are no works |
 | Experience | Internships, education, skills |
 | Contact | Links on the dark wall beside a Paris window |
 
@@ -28,7 +29,9 @@ assets/js/vendor/       Lenis smooth scrolling (MIT licence)
 assets/css/style.css    the design
 assets/img/             photographs, project works, social preview, favicon
 assets/fonts/           fallback typeface for systems without Helvetica
+assets/img/atelier/     photographs and drawings, prepared by tools/atelier.py
 assets/cv/              put the CV PDF here
+tools/atelier.py        resizes photos and drawings and writes their lines for content.js
 ```
 
 ## Add a project
@@ -44,6 +47,16 @@ assets/cv/              put the CV PDF here
 3. Remove the matching line from `upcoming`.
 
 Projects appear in the order of the list.
+
+## Add photographs and drawings
+
+1. Put the originals in `atelier_raw/photo/` and `atelier_raw/drawing/` at the top of the repo. That folder is ignored by git, so the full-size files are never published.
+   - Name them in the order you want: `01-seine-at-dusk.jpg`, `02-metro.jpg`. The name becomes the description.
+   - iPhone `.HEIC` files: export them as JPEG, or run `pip install pillow-heif` once.
+2. Run `python3 tools/atelier.py` (needs Pillow: `pip install pillow`). It writes web-sized copies to `assets/img/atelier/` (2400 px on the long side, location and camera data removed) and prints one line per work.
+3. Paste those lines inside `atelier.works` in `content.js`. Reorder them freely; edit the `fr` descriptions if you like.
+
+The Atelier link appears in the menu as soon as `works` has one entry. Filters (All, Photographs, Drawings) appear when both kinds are there.
 
 ## Add the CV
 
@@ -67,4 +80,4 @@ Smooth scrolling: Lenis by darkroom.engineering, MIT licence (`assets/js/vendor/
 
 Typeface fallback: TeX Gyre Heros, GUST Font License (`assets/fonts/GUST-FONT-LICENSE.txt`). On Apple devices the page uses the system Helvetica Neue.
 Photographs of Paris: by the author; two are generated in code.
-Project data shown on this site is synthetic; not affiliated with any brand named here.
+Project data shown on this site is synthetic (pricing, retargeting) or public (Kaggle Walmart sales); not affiliated with any brand named here.
