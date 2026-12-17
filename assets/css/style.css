@@ -192,13 +192,14 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .filters button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 4px; }
 .filters button:hover { color: var(--black); }
 .atelier-intro { font-size: clamp(26px, 2.5vw, 38px); line-height: 1.18; letter-spacing: -0.025em; max-width: 24em; margin: -8px 0 72px; }
+.atelier-soon { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 14px 0 16px; font-size: clamp(30px, 3.6vw, 54px); line-height: 1.05; letter-spacing: -0.035em; color: var(--soft); }
 .hang { --row: clamp(200px, 21vw, 340px); --gap: clamp(10px, 1.2vw, 18px); display: flex; flex-wrap: wrap; gap: var(--gap); }
 .hang .work { flex: var(--ar) 1 calc(var(--ar) * var(--row)); display: block; padding: 0; cursor: zoom-in; background: var(--wall); }
 .hang .work .mask { display: block; width: 100%; aspect-ratio: var(--ar); }
 .hang .work img { width: 100%; height: 100%; object-fit: cover; transition: opacity .4s ease; }
 .hang:hover .work img { opacity: .55; }
 .hang .work:hover img, .hang .work:focus-visible img { opacity: 1; }
-.hang-end { flex: 1e6 1 0; }   /* keeps the last row from stretching */
+.hang-end { flex: 1e6 1 0; }   /* with many works: keeps the last row from stretching */
 
 .lightbox {
   position: fixed; inset: 0; z-index: 70; background: #0b0b0b; color: var(--white);
@@ -267,6 +268,7 @@ body.lb-open { overflow: hidden; }
   .hero .frame-img { background-position: 64% 50%; }
   .collection, .parcours, .atelier { padding-top: 110px; padding-bottom: 110px; }
   .atelier-intro { margin-bottom: 44px; }
+  .atelier-soon { font-size: 28px; }
   .hang { --row: 150px; }
   .hang:hover .work img { opacity: 1; }
   .bar { margin-bottom: 40px; }
