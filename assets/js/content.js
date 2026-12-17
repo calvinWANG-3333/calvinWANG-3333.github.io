@@ -49,6 +49,54 @@ window.SITE = {
       },
     },
     {
+      id: "retargeting",
+      title: "Retargeting Uplift Model",
+      year: "2026",
+      stack: "Python, XGBoost, scikit-learn, uplift modelling",
+      summary: {
+        en: "A Breuninger teaching case: 20,000 shoppers in a retargeting test with a random control group. The report credited the ads with €4.29 of margin per euro spent; the control group says €1.14. Instead of ranking shoppers by who clicks, a T-learner ranks them by how much the ad changes their buying, and every targeting rule is priced in euros. Group project with Shane Tao; I built the data pipeline and the models. Simulated data.",
+        fr: "Un cas pédagogique Breuninger : 20 000 clients dans un test de retargeting avec un groupe témoin tiré au hasard. Le rapport attribuait aux publicités 4,29 € de marge par euro dépensé ; le groupe témoin dit 1,14 €. Au lieu de classer les clients selon qui clique, un T-learner les classe selon ce que la publicité change à leurs achats, et chaque règle de ciblage est chiffrée en euros. Projet de groupe avec Shane Tao ; j’ai construit le pipeline de données et les modèles. Données simulées.",
+      },
+      numbers: [
+        { n: "4.29 → 1.14", l: { en: "margin per € spent, reported → caused", fr: "marge par € dépensé, rapportée → causée" } },
+        { n: "0.96", l: { en: "rank correlation, predicted vs observed uplift", fr: "corrélation de rang, uplift prédit et observé" } },
+        { n: { en: "€962", fr: "962 €" }, l: { en: "per 1,000 shoppers (retarget all: €351)", fr: "pour 1 000 clients (cibler tout le monde : 351 €)" } },
+      ],
+      links: [
+        { label: { en: "Repository", fr: "Dépôt" }, url: "https://github.com/calvinWANG-3333/Marketing_project" },
+      ],
+      work: {
+        prints: [
+          { src: "assets/img/work-retarget-truth.jpg", w: 2400, h: 960, alt: { en: "Margin per euro of retargeting spend: what the report says against what the ads caused", fr: "Marge par euro de retargeting : ce que dit le rapport face à ce que les publicités ont causé" } },
+          { src: "assets/img/work-retarget-deciles.jpg", w: 2600, h: 1280, alt: { en: "Observed uplift for each tenth of shoppers, ranked by predicted uplift", fr: "Uplift observé pour chaque dixième de clients, classés par uplift prédit" } },
+        ],
+      },
+    },
+    {
+      id: "forecast",
+      title: "Weekly Sales Forecasting",
+      year: "2026",
+      stack: "Python, statsmodels, pandas, SARIMAX",
+      summary: {
+        en: "135 weekly sales series, three departments across 45 Walmart stores, forecast 39 weeks ahead from a single origin and scored with a holiday-weighted error. A full Box–Jenkins ladder from naive baselines to SARIMAX. The yearly pattern does most of the work; knowing the calendar, the holidays that move, does the rest. Group project; my part was the data audit and the statistical models. Public Kaggle data.",
+        fr: "135 séries de ventes hebdomadaires, trois rayons dans 45 magasins Walmart, prévues 39 semaines à l’avance depuis une seule origine et notées avec une erreur pondérée par les jours fériés. Toute l’échelle de Box–Jenkins, des modèles naïfs jusqu’au SARIMAX. Le cycle annuel fait l’essentiel ; la connaissance du calendrier, les fêtes qui se déplacent, fait le reste. Projet de groupe ; ma partie : l’audit des données et les modèles statistiques. Données publiques Kaggle.",
+      },
+      numbers: [
+        { n: "135", l: { en: "series, 39 weeks ahead", fr: "séries, 39 semaines à l’avance" } },
+        { n: { en: "−22%", fr: "−22 %" }, l: { en: "error vs same week last year", fr: "d’erreur face à la même semaine l’an passé" } },
+        { n: { en: "81%", fr: "81 %" }, l: { en: "of series where it beats that baseline", fr: "des séries où il bat cette référence" } },
+      ],
+      links: [
+        { label: { en: "Repository", fr: "Dépôt" }, url: "https://github.com/calvinWANG-3333/time_series_project" },
+      ],
+      work: {
+        prints: [
+          { src: "assets/img/work-forecast-ladder.jpg", w: 2400, h: 1080, alt: { en: "Holdout error of nine forecasting models against the same week last year", fr: "Erreur sur la période de test de neuf modèles face à la même semaine l’an passé" } },
+          { src: "assets/img/work-forecast-easter.jpg", w: 2400, h: 1080, alt: { en: "Store 1, department 1: Easter moves in 2012, the copy of last year does not", fr: "Magasin 1, rayon 1 : Pâques se déplace en 2012, la copie de l’an passé non" } },
+        ],
+      },
+    },
+    {
       id: "agent",
       title: "Price Update Agent",
       year: "2026",
@@ -76,11 +124,22 @@ window.SITE = {
 
   // Shown in grey at the end of the collection index. Remove a line when its project ships.
   upcoming: [
-    { en: "Forecasting", fr: "Prévision" },
     { en: "Machine Learning", fr: "Machine Learning" },
-    { en: "Marketing Analytics", fr: "Marketing Analytics" },
-    { en: "Big Data, Spark", fr: "Big Data, Spark" },
   ],
+
+  /* ── ATELIER: photographs and drawings ──────────────────────
+     Prepare the files with tools/atelier.py (see README.md), then paste
+     the lines it prints into `works`. While `works` is empty, the
+     Atelier section and its menu link stay hidden.
+     kind: "photo" or "drawing" */
+  atelier: {
+    intro: {
+      en: "Off the clock: a camera, a pencil, and whatever Paris puts in front of them.",
+      fr: "Hors du bureau : un appareil photo, un crayon, et ce que Paris met devant eux.",
+    },
+    works: [
+    ],
+  },
 
   /* ── THE HOUSE ───────────────────────────────────────────── */
   house: {

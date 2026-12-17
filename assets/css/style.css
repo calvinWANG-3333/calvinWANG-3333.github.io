@@ -41,7 +41,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .u { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .u:hover { text-decoration-thickness: 2px; }
 [hidden] { display: none !important; }
-#collection, #parcours, #house, .room { scroll-margin-top: var(--head); }
+#collection, #parcours, #house, #atelier, .room { scroll-margin-top: var(--head); }
 
 .skip { position: absolute; left: var(--pad); top: -80px; z-index: 60; background: var(--black); color: var(--white); padding: 8px 12px; }
 .skip:focus { top: 12px; }
@@ -153,7 +153,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .numbers { margin-top: 28px; border-top: 1px solid var(--line); }
 .numbers div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line); }
 .numbers dt { font-size: 12px; color: var(--grey); }
-.numbers dd { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.numbers dd { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tech { margin-top: 20px; font-size: 12px; color: var(--grey); }
 .links { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; }
 .room-nav { margin-top: 48px; display: flex; justify-content: space-between; font-size: 12px; }
@@ -183,6 +183,35 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .facts div { display: grid; grid-template-columns: 11em 1fr; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--night-line); font-size: 13px; }
 .facts dt { color: var(--night-grey); }
 .off { font-size: 16px; line-height: 1.6; color: #d2d2d0; max-width: 52ch; }
+.to-atelier { margin-top: 22px; font-size: 13px; }
+
+/* ── Atelier: photographs and drawings, hung edge to edge ─── */
+.atelier { padding: 150px var(--pad) 160px; }
+.filters { display: flex; gap: 20px; font-size: 12px; }
+.filters button[aria-pressed="false"] { color: var(--grey); }
+.filters button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 4px; }
+.filters button:hover { color: var(--black); }
+.atelier-intro { font-size: clamp(26px, 2.5vw, 38px); line-height: 1.18; letter-spacing: -0.025em; max-width: 24em; margin: -8px 0 72px; }
+.hang { --row: clamp(200px, 21vw, 340px); --gap: clamp(10px, 1.2vw, 18px); display: flex; flex-wrap: wrap; gap: var(--gap); }
+.hang .work { flex: var(--ar) 1 calc(var(--ar) * var(--row)); display: block; padding: 0; cursor: zoom-in; background: var(--wall); }
+.hang .work .mask { display: block; width: 100%; aspect-ratio: var(--ar); }
+.hang .work img { width: 100%; height: 100%; object-fit: cover; transition: opacity .4s ease; }
+.hang:hover .work img { opacity: .55; }
+.hang .work:hover img, .hang .work:focus-visible img { opacity: 1; }
+.hang-end { flex: 1e6 1 0; }   /* keeps the last row from stretching */
+
+.lightbox {
+  position: fixed; inset: 0; z-index: 70; background: #0b0b0b; color: var(--white);
+  display: grid; grid-template-rows: 64px minmax(0, 1fr) 64px; justify-items: center; align-items: center;
+  opacity: 0; transition: opacity .45s ease;
+}
+.lightbox.on { opacity: 1; }
+.lightbox img { max-width: calc(100vw - 2 * var(--pad)); max-height: 100%; width: auto; height: auto; object-fit: contain; grid-row: 2; }
+.lb-close { grid-row: 1; justify-self: end; margin-right: var(--pad); font-size: 12px; }
+.lb-foot { grid-row: 3; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 0 var(--pad); font-size: 12px; font-variant-numeric: tabular-nums; }
+.lb-foot span { color: var(--night-grey); }
+.lightbox button:hover { text-decoration: underline; text-underline-offset: 4px; }
+body.lb-open { overflow: hidden; }
 
 /* ── Experience ───────────────────────────────────────────── */
 .parcours { padding: 150px var(--pad) 160px; }
@@ -236,7 +265,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .h-menu { display: block; }
 
   .hero .frame-img { background-position: 64% 50%; }
-  .collection, .parcours { padding-top: 110px; padding-bottom: 110px; }
+  .collection, .parcours, .atelier { padding-top: 110px; padding-bottom: 110px; }
+  .atelier-intro { margin-bottom: 44px; }
+  .hang { --row: 150px; }
+  .hang:hover .work img { opacity: 1; }
   .bar { margin-bottom: 40px; }
   .index a, .index .soon { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
   .ix-stack { display: none; }
@@ -267,5 +299,5 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-header, .index a, .ix-float { transition: none; }
+  .site-header, .index a, .ix-float, .lightbox, .hang .work img { transition: none; }
 }
